@@ -19,6 +19,11 @@ func ReportError(err error) {
 	fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 }
 
+// Log prints a message to stderr for diagnostic purposes.
+func Log(format string, a ...interface{}) {
+	fmt.Fprintf(os.Stderr, "LOG: "+format+"\n", a...)
+}
+
 // FatalError prints an error message and exits with the given code.
 func FatalError(err error, code ExitCode) {
 	ReportError(err)

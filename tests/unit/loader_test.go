@@ -45,3 +45,47 @@ func TestLoadImage(t *testing.T) {
 		t.Errorf("Expected dimensions 10x10, got %dx%d", loadedImg.Bounds().Dx(), loadedImg.Bounds().Dy())
 	}
 }
+
+func TestFileLabelStore(t *testing.T) {
+	store := loader.NewFileLabelStore()
+	photoPath := "test_photo.jpg"
+	labelPath := "test_photo.label"
+	content := "This is a test label"
+
+	// Ensure label doesn't exist
+	os.Remove(labelPath)
+
+	// Test CheckLabel (false)
+	exists, err := store.CheckLabel(photoPath)
+	if err != nil {
+		t.Fatalf("CheckLabel failed: %v", err)
+	}
+	if exists {
+		t.Error("Expected CheckLabel to return false")
+	}
+
+	// Test SaveLabel
+	err = store.SaveLabel(photoPath, content)
+	if err != nil {
+		t.Fatalf("SaveLabel failed: %v", err)
+	}
+	defer os.Remove(labelPath)
+
+	// Test CheckLabel (true)
+	exists, err = store.CheckLabel(photoPath)
+	if err != nil {
+		t.Fatalf("CheckLabel failed: %v", err)
+	}
+	if !exists {
+		t.Error("Expected CheckLabel to return true")
+	}
+
+	// Test LoadLabel
+	loadedContent, err := store.LoadLabel(photoPath)
+	if err != nil {
+		t.Fatalf("LoadLabel failed: %v", err)
+	}
+	if loadedContent != content {
+		t.Errorf("Expected content %q, got %q", content, loadedContent)
+	}
+}
