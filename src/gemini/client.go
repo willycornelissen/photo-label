@@ -44,7 +44,7 @@ func (c *GoogleGeminiClient) DescribeImage(ctx context.Context, imageBytes []byt
 						Data:     imageBytes,
 					},
 				},
-				{Text: "Descreva esta imagem em detalhes, em português."},
+				{Text: "Fale sobre esta imagem"},
 			},
 		},
 	}

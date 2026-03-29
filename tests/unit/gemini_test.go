@@ -1,4 +1,4 @@
-package gemini_test
+package unit_test
 
 import (
 	"context"
